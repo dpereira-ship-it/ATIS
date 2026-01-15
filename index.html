@@ -3,173 +3,1323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATIS - Air Traffic Information System</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>ATIS Site Structure - Interactive Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .instructions {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-success {
+            background: #00aa66;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #008855;
+        }
+
+        .btn-danger {
+            background: #cc3333;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #aa2222;
+        }
+
+        .canvas {
+            min-height: calc(100vh - 200px);
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .page-card {
+            position: absolute;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: move;
+            min-width: 220px;
+            max-width: 280px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: box-shadow 0.2s, transform 0.1s;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .page-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .page-card.dragging {
+            opacity: 0.7;
+            cursor: grabbing;
+            z-index: 1000;
+        }
+
+        .page-card.home {
+            border-color: #0066cc;
+            background: linear-gradient(to bottom, #f0f7ff 0%, white 100%);
+        }
+
+        .page-card.parent {
+            border-color: #9933cc;
+            background: linear-gradient(to bottom, #f9f0ff 0%, white 100%);
+        }
+
+        .page-card.child {
+            border-color: #00aa66;
+            background: linear-gradient(to bottom, #f0fff9 0%, white 100%);
+        }
+
+        .page-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+            word-wrap: break-word;
+        }
+
+        .page-type {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .page-sections {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .page-sections div {
+            margin-bottom: 4px;
+        }
+
+        .child-count {
+            font-size: 12px;
+            color: #0066cc;
+            font-weight: 500;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #eee;
+        }
+
+        .expand-btn {
+            font-size: 12px;
+            padding: 4px 8px;
+            margin-top: 8px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .expand-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .card-actions button {
+            flex: 1;
+            font-size: 11px;
+            padding: 4px 6px;
+        }
+
+        .edit-mode input,
+        .edit-mode textarea {
+            width: 100%;
+            padding: 6px;
+            margin-bottom: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .edit-mode textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .subpage-list {
+            margin-top: 8px;
+        }
+
+        .subpage-item {
+            font-size: 12px;
+            padding: 6px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .subpage-item-text {
+            flex: 1;
+            margin-right: 8px;
+        }
+
+        .subpage-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .subpage-actions button {
+            padding: 2px 6px;
+            font-size: 10px;
+        }
+
+        .draggable-subpage {
+            transition: background 0.2s;
+        }
+
+        .draggable-subpage:hover {
+            background: rgba(0,0,0,0.05) !important;
+        }
+
+        .draggable-subpage.dragging {
+            opacity: 0.5;
+            cursor: grabbing !important;
+        }
+
+        .subpage-drop-zone {
+            min-height: 30px;
+        }
+
+        .subpage-drop-zone.drag-over {
+            background: rgba(0, 102, 204, 0.1);
+            border: 2px dashed #0066cc;
+            border-radius: 4px;
+        }
+
+        .add-subpage-form {
+            margin-top: 8px;
+            padding: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .add-subpage-form input {
+            width: 100%;
+            padding: 4px;
+            margin-bottom: 4px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .add-subpage-form button {
+            width: 100%;
+            font-size: 11px;
+            padding: 4px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid;
+        }
+
+        .legend-box.home {
+            border-color: #0066cc;
+            background: #f0f7ff;
+        }
+
+        .legend-box.parent {
+            border-color: #9933cc;
+            background: #f9f0ff;
+        }
+
+        .legend-box.child {
+            border-color: #00aa66;
+            background: #f0fff9;
+        }
+
+        .connection-line {
+            position: absolute;
+            background: #ddd;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-section {
+            margin-bottom: 15px;
+        }
+
+        .modal-section-title {
+            font-weight: 600;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .modal-section-content {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .close-modal:hover {
+            background: #0052a3;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="container">
-                <div class="logo">
-                    <h1>ATIS</h1>
-                    <span class="tagline">Air Traffic Information System</span>
-                </div>
-                <ul class="nav-menu">
-                    <li><a href="#home" class="active">Home</a></li>
-                    <li><a href="#flights">Flights</a></li>
-                    <li><a href="#schedule">Schedule</a></li>
-                    <li><a href="#about">About</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
-
-    <main>
-        <section id="home" class="hero">
-            <div class="container">
-                <h2>Welcome to ATIS</h2>
-                <p>Real-time air traffic information at your fingertips</p>
-                <button class="btn btn-primary">Get Started</button>
-            </div>
-        </section>
-
-        <section id="flights" class="section">
-            <div class="container">
-                <h2>Flight Information</h2>
-                <div class="search-box">
-                    <input type="text" id="flightSearch" placeholder="Search by flight number or destination...">
-                    <button class="btn btn-secondary" id="searchBtn">Search</button>
-                </div>
-                <div class="flight-grid">
-                    <div class="flight-card">
-                        <div class="flight-header">
-                            <span class="flight-number">AA1234</span>
-                            <span class="status status-on-time">On Time</span>
-                        </div>
-                        <div class="flight-details">
-                            <div class="route">
-                                <span class="origin">JFK</span>
-                                <span class="arrow">→</span>
-                                <span class="destination">LAX</span>
-                            </div>
-                            <div class="times">
-                                <span>Departure: 10:30 AM</span>
-                                <span>Arrival: 2:45 PM</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flight-card">
-                        <div class="flight-header">
-                            <span class="flight-number">UA5678</span>
-                            <span class="status status-delayed">Delayed</span>
-                        </div>
-                        <div class="flight-details">
-                            <div class="route">
-                                <span class="origin">ORD</span>
-                                <span class="arrow">→</span>
-                                <span class="destination">MIA</span>
-                            </div>
-                            <div class="times">
-                                <span>Departure: 1:15 PM</span>
-                                <span>Arrival: 5:30 PM</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flight-card">
-                        <div class="flight-header">
-                            <span class="flight-number">DL9012</span>
-                            <span class="status status-on-time">On Time</span>
-                        </div>
-                        <div class="flight-details">
-                            <div class="route">
-                                <span class="origin">ATL</span>
-                                <span class="arrow">→</span>
-                                <span class="destination">SEA</span>
-                            </div>
-                            <div class="times">
-                                <span>Departure: 3:00 PM</span>
-                                <span>Arrival: 5:45 PM</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="schedule" class="section section-alt">
-            <div class="container">
-                <h2>Schedule Overview</h2>
-                <div class="schedule-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Flight</th>
-                                <th>From</th>
-                                <th>To</th>
-                                <th>Departure</th>
-                                <th>Arrival</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="scheduleBody">
-                            <tr>
-                                <td>AA1234</td>
-                                <td>JFK</td>
-                                <td>LAX</td>
-                                <td>10:30 AM</td>
-                                <td>2:45 PM</td>
-                                <td><span class="badge badge-success">On Time</span></td>
-                            </tr>
-                            <tr>
-                                <td>UA5678</td>
-                                <td>ORD</td>
-                                <td>MIA</td>
-                                <td>1:15 PM</td>
-                                <td>5:30 PM</td>
-                                <td><span class="badge badge-warning">Delayed</span></td>
-                            </tr>
-                            <tr>
-                                <td>DL9012</td>
-                                <td>ATL</td>
-                                <td>SEA</td>
-                                <td>3:00 PM</td>
-                                <td>5:45 PM</td>
-                                <td><span class="badge badge-success">On Time</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="section">
-            <div class="container">
-                <h2>About ATIS</h2>
-                <p>The Air Traffic Information System (ATIS) provides real-time flight tracking and information services. Our platform offers comprehensive data on flight schedules, delays, and status updates to help travelers and aviation professionals stay informed.</p>
-                <div class="features">
-                    <div class="feature-card">
-                        <h3>Real-time Updates</h3>
-                        <p>Get instant notifications about flight status changes</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Comprehensive Data</h3>
-                        <p>Access detailed information on flights worldwide</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>User-Friendly</h3>
-                        <p>Intuitive interface designed for ease of use</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 ATIS - Air Traffic Information System. All rights reserved.</p>
+    <div class="header">
+        <h1>ATIS Website Structure - Interactive Wireframe</h1>
+        <p class="instructions">
+            Drag pages around to reorganize. Click "Details" to see page content. All changes save automatically.
+            <span id="saveIndicator" style="margin-left: 15px; font-weight: 600; opacity: 0; transition: opacity 0.3s;">✓ Saved</span>
+        </p>
+        <div class="controls">
+            <button class="btn-success" onclick="addNewSection()">+ Add New Section</button>
+            <button class="btn-primary" onclick="saveToCloud()">💾 Save to Cloud</button>
+            <button class="btn-primary" onclick="loadFromCloud()">📥 Load from Cloud</button>
+            <button class="btn-secondary" onclick="resetLayout()">Reset to Original</button>
+            <button class="btn-secondary" onclick="exportStructure()">Export JSON</button>
+            <button class="btn-danger" id="clearDataBtn" onclick="clearAllData()" style="display: none;">Clear All Data</button>
         </div>
-    </footer>
+        <div id="cloudStatus" style="margin-top: 10px; font-size: 13px; color: #666;"></div>
+        <div style="margin-top: 10px;">
+            <label style="font-size: 13px; color: #666;">
+                <input type="checkbox" id="adminModeToggle" onchange="toggleAdminMode()">
+                Enable admin controls
+            </label>
+        </div>
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-box home"></div>
+                <span>Home Page</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box parent"></div>
+                <span>Main Section (has subsections)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box child"></div>
+                <span>Subsection</span>
+            </div>
+        </div>
+    </div>
 
-    <script src="js/app.js"></script>
+    <div class="canvas" id="canvas"></div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        const siteStructure = {
+            home: {
+                title: "Home",
+                type: "home",
+                sections: [
+                    "Hero video section",
+                    "Stats (Since 1993, 100+ teachers, 2000+ students)",
+                    "Unique Story intro",
+                    "Values section",
+                    "Life at ATIS",
+                    "Academic levels cards",
+                    "Director message",
+                    "Campus facilities",
+                    "Testimonials",
+                    "Accreditation logos",
+                    "Campus insights/Instagram"
+                ],
+                description: "Main landing page with overview of school, values, and key highlights"
+            },
+            aboutTheSchool: {
+                title: "About the School",
+                type: "parent",
+                children: [
+                    { title: "Our Vision", url: "/our-vision/", content: "School's vision statement and future goals" },
+                    { title: "Our Mission", url: "/our-mission/", content: "Mission statement defining school purpose" },
+                    { title: "Message From School Director", url: "/message-from-school-director/", content: "Personal message from Daly Najia, School Director" },
+                    { title: "Our Senior Leadership Team", url: "/our-senior-leadership-team/", content: "Profiles of leadership team members" }
+                ]
+            },
+            ourSchool: {
+                title: "Our School",
+                type: "parent",
+                children: [
+                    { title: "Introducing Our School", url: "/introducing-our-school/", content: "Overview and introduction to the school" },
+                    { title: "Accreditation", url: "/accreditation/", content: "NCA/CITA, NESA, COGNIA, ECIS accreditations" },
+                    { title: "Values", url: "/rules-regulations/", content: "Core values: Positivity, Respect, Integrity, Confidence, Empathy" },
+                    { title: "Our Policies", url: "/our-policies/", content: "School policies and procedures" },
+                    { title: "Technology", url: "/technology/", content: "Technology infrastructure and IT services" },
+                    { title: "Calendar", url: "/calendar/", content: "School calendar and important dates" }
+                ]
+            },
+            admissionInfo: {
+                title: "Admission Information",
+                type: "parent",
+                children: [
+                    { title: "Admission Policy", url: "/admission-policy/", content: "Requirements and admission criteria" },
+                    { title: "Admission Procedure", url: "/admission-procedure/", content: "Step-by-step admission process" },
+                    { title: "Tuition Fees", url: "/tuition-fees/", content: "Fee structure and payment information" },
+                    { title: "Uniforms", url: "/uniforms/", content: "School uniform requirements" },
+                    { title: "Online Registration", url: "/online-registration/", content: "Online registration form and process" }
+                ]
+            },
+            academicInfo: {
+                title: "Academic Information",
+                type: "parent",
+                children: [
+                    { title: "Our Approach", url: "/our-approach/", content: "Teaching methodology and educational philosophy" },
+                    { title: "Kindergarten", url: "/kindergarten/", content: "Early learning program details" },
+                    { title: "Elementary", url: "/elementary/", content: "Elementary curriculum and activities" },
+                    { title: "Middle & High School", url: "/middle-high-school/", content: "Secondary education program" }
+                ]
+            },
+            schoolFacilities: {
+                title: "School Facilities",
+                type: "parent",
+                children: [
+                    { title: "General Information", url: "/general-information/", content: "Overview of campus and facilities" },
+                    { title: "Amenities", url: "/amenities/", content: "Gym, ICT Lab, Library, PAC, Swimming Pool, Science Lab" }
+                ]
+            },
+            achievements: {
+                title: "Achievements",
+                type: "parent",
+                children: [
+                    { title: "Sports Achievements", url: "/sports-achievements/", content: "Athletic accomplishments and awards" },
+                    { title: "A'Takamul Graduates", url: "/atakamul-graduates/", content: "Graduate success stories" }
+                ]
+            },
+            mediaCenter: {
+                title: "Media Center",
+                type: "parent",
+                children: [
+                    { title: "Get Updates", url: "/get-updates/", content: "News and announcements" }
+                ]
+            },
+            quickLinks: {
+                title: "Quick Links",
+                type: "parent",
+                children: [
+                    { title: "Forms", url: "/forms/", content: "Downloadable forms" },
+                    { title: "Re-Enroll", url: "/re-enroll/", content: "Re-enrollment process" }
+                ]
+            },
+            contact: {
+                title: "Contact Us",
+                type: "parent",
+                children: [
+                    { title: "Vacancies", url: "https://forms.gle/tJ3j88r2SUyAvnoM9", content: "Job openings and career opportunities (external link)" }
+                ],
+                sections: [
+                    "Contact form",
+                    "Address: Block 1, Road 4, Sabah Al Salem",
+                    "Email: admin@atakamul.edu.kw",
+                    "Phone: +965 25522204",
+                    "Social media links"
+                ]
+            }
+        };
+
+        let draggedElement = null;
+        let offsetX = 0;
+        let offsetY = 0;
+        let showConnections = true;
+
+        const initialPositions = {
+            home: { x: 50, y: 50 },
+            aboutTheSchool: { x: 350, y: 50 },
+            ourSchool: { x: 650, y: 50 },
+            admissionInfo: { x: 950, y: 50 },
+            academicInfo: { x: 50, y: 400 },
+            schoolFacilities: { x: 350, y: 400 },
+            achievements: { x: 650, y: 400 },
+            mediaCenter: { x: 950, y: 400 },
+            quickLinks: { x: 50, y: 750 },
+            contact: { x: 350, y: 750 }
+        };
+
+        function initCanvas() {
+            const canvas = document.getElementById('canvas');
+            canvas.innerHTML = '';
+
+            // Load all saved changes first
+            const hasChanges = loadAllChanges();
+
+            // Load saved progress
+            loadProgress();
+
+            Object.keys(siteStructure).forEach(key => {
+                createPageCard(key, siteStructure[key]);
+            });
+
+            // Setup drag and drop for subpages
+            setupSubpageDragAndDrop();
+
+            // Show indicator if we loaded saved data
+            if (hasChanges) {
+                const indicator = document.getElementById('saveIndicator');
+                indicator.textContent = 'Loaded saved changes';
+                indicator.style.color = '#0066cc';
+                indicator.style.opacity = '1';
+                setTimeout(() => {
+                    indicator.style.opacity = '0';
+                }, 2000);
+            }
+        }
+
+        function setupSubpageDragAndDrop() {
+            // Make subpages draggable
+            document.querySelectorAll('.draggable-subpage').forEach(item => {
+                item.addEventListener('dragstart', handleSubpageDragStart);
+                item.addEventListener('dragend', handleSubpageDragEnd);
+            });
+
+            // Make drop zones accept drops
+            document.querySelectorAll('.subpage-drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', handleSubpageDragOver);
+                zone.addEventListener('dragleave', handleSubpageDragLeave);
+                zone.addEventListener('drop', handleSubpageDrop);
+            });
+        }
+
+        let draggedSubpage = null;
+
+        function handleSubpageDragStart(e) {
+            draggedSubpage = {
+                parent: this.dataset.parent,
+                index: parseInt(this.dataset.index)
+            };
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.stopPropagation(); // Prevent parent card from being dragged
+        }
+
+        function handleSubpageDragEnd(e) {
+            this.classList.remove('dragging');
+            document.querySelectorAll('.subpage-drop-zone').forEach(zone => {
+                zone.classList.remove('drag-over');
+            });
+        }
+
+        function handleSubpageDragOver(e) {
+            if (draggedSubpage) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.classList.add('drag-over');
+                e.dataTransfer.dropEffect = 'move';
+            }
+        }
+
+        function handleSubpageDragLeave(e) {
+            this.classList.remove('drag-over');
+        }
+
+        function handleSubpageDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.remove('drag-over');
+
+            if (!draggedSubpage) return;
+
+            const targetParent = this.dataset.parent;
+            const sourceParent = draggedSubpage.parent;
+            const sourceIndex = draggedSubpage.index;
+
+            // Don't do anything if dropped on the same section
+            if (targetParent === sourceParent) return;
+
+            // Get the subpage data
+            const subpage = siteStructure[sourceParent].children[sourceIndex];
+
+            // Remove from source
+            siteStructure[sourceParent].children.splice(sourceIndex, 1);
+
+            // Add to target
+            if (!siteStructure[targetParent].children) {
+                siteStructure[targetParent].children = [];
+                siteStructure[targetParent].type = 'parent';
+            }
+            siteStructure[targetParent].children.push(subpage);
+
+            // Save and refresh
+            saveProgress();
+            draggedSubpage = null;
+            initCanvas();
+        }
+
+        function createPageCard(key, data) {
+            const canvas = document.getElementById('canvas');
+            const card = document.createElement('div');
+            card.className = `page-card ${data.type}`;
+            card.dataset.key = key;
+
+            const pos = initialPositions[key] || { x: 100, y: 100 };
+            card.style.left = pos.x + 'px';
+            card.style.top = pos.y + 'px';
+
+            let content = `
+                <div class="page-type">${data.type === 'home' ? 'Homepage' : 'Navigation Section'}</div>
+                <div class="page-title">${data.title}</div>
+            `;
+
+            if (data.sections) {
+                content += `<div class="page-sections">`;
+                data.sections.slice(0, 3).forEach(section => {
+                    content += `<div>• ${section}</div>`;
+                });
+                if (data.sections.length > 3) {
+                    content += `<div>• +${data.sections.length - 3} more...</div>`;
+                }
+                content += `</div>`;
+            }
+
+            if (data.children && data.children.length > 0) {
+                const completedCount = data.children.filter(c => c.completed).length;
+                content += `<div class="child-count subpage-drop-zone" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;" data-parent="${key}">`;
+                content += `<div style="font-weight: 600; margin-bottom: 6px; font-size: 11px; color: #666;">SUBPAGES (${completedCount}/${data.children.length}):</div>`;
+                data.children.forEach((child, index) => {
+                    const checked = child.completed ? 'checked' : '';
+                    const strikethrough = child.completed ? 'text-decoration: line-through; color: #999;' : '';
+                    content += `
+                        <div class="draggable-subpage" draggable="true" data-parent="${key}" data-index="${index}" style="font-size: 11px; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; padding: 3px; border-radius: 3px; cursor: grab; background: rgba(0,0,0,0.02);">
+                            <span style="cursor: grab; color: #999;">⋮⋮</span>
+                            <input type="checkbox" ${checked} onchange="toggleSubpageComplete('${key}', ${index})" onclick="event.stopPropagation()" style="cursor: pointer;">
+                            <span style="${strikethrough}">→ ${child.title}</span>
+                        </div>
+                    `;
+                });
+                content += `</div>`;
+            }
+
+            content += `
+                <div class="card-actions">
+                    <button class="btn-secondary" onclick="editPage('${key}')">Edit</button>
+                    <button class="btn-primary" onclick="showDetails('${key}')">Details</button>
+                    ${key !== 'home' ? `<button class="btn-danger" onclick="deletePage('${key}')">Delete</button>` : ''}
+                </div>
+            `;
+
+            card.innerHTML = content;
+
+            card.addEventListener('mousedown', startDrag);
+            canvas.appendChild(card);
+        }
+
+        function startDrag(e) {
+            // Don't drag the card if we're dragging a subpage
+            if (e.target.closest('.draggable-subpage')) return;
+            if (e.target.classList.contains('expand-btn')) return;
+            if (e.target.tagName === 'BUTTON') return;
+            if (e.target.tagName === 'INPUT') return;
+
+            draggedElement = e.currentTarget;
+            draggedElement.classList.add('dragging');
+
+            const rect = draggedElement.getBoundingClientRect();
+            const canvasRect = document.getElementById('canvas').getBoundingClientRect();
+
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDrag);
+        }
+
+        function drag(e) {
+            if (!draggedElement) return;
+
+            const canvas = document.getElementById('canvas');
+            const canvasRect = canvas.getBoundingClientRect();
+
+            let x = e.clientX - canvasRect.left - offsetX;
+            let y = e.clientY - canvasRect.top - offsetY;
+
+            x = Math.max(0, Math.min(x, canvasRect.width - draggedElement.offsetWidth));
+            y = Math.max(0, Math.min(y, canvasRect.height - draggedElement.offsetHeight));
+
+            draggedElement.style.left = x + 'px';
+            draggedElement.style.top = y + 'px';
+        }
+
+        function stopDrag() {
+            if (draggedElement) {
+                draggedElement.classList.remove('dragging');
+                draggedElement = null;
+                // Save positions after dragging
+                saveAllChanges();
+            }
+            document.removeEventListener('mousemove', drag);
+            document.removeEventListener('mouseup', stopDrag);
+        }
+
+        function showDetails(key) {
+            const data = siteStructure[key];
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modalContent');
+
+            let content = `
+                <div class="modal-title">${data.title}</div>
+            `;
+
+            if (data.description) {
+                content += `
+                    <div class="modal-section">
+                        <div class="modal-section-title">Description</div>
+                        <div class="modal-section-content">${data.description}</div>
+                    </div>
+                `;
+            }
+
+            if (data.sections) {
+                content += `
+                    <div class="modal-section">
+                        <div class="modal-section-title">Page Sections</div>
+                        <div class="modal-section-content">
+                            <ul style="padding-left: 20px;">
+                                ${data.sections.map(s => `<li>${s}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (data.children) {
+                content += `
+                    <div class="modal-section">
+                        <div class="modal-section-title">Subpages (${data.children.length})</div>
+                        <div class="modal-section-content">
+                            <ul style="padding-left: 20px;">
+                                ${data.children.map(c => `<li><strong>${c.title}</strong>: ${c.content}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            content += `<button class="close-modal" onclick="closeModal()">Close</button>`;
+
+            modalContent.innerHTML = content;
+            modal.classList.add('show');
+        }
+
+        function editPage(key) {
+            const data = siteStructure[key];
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modalContent');
+
+            let content = `
+                <div class="modal-title">Edit: ${data.title}</div>
+                <div class="edit-mode">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Section Title:</label>
+                    <input type="text" id="editTitle" value="${data.title}" />
+
+                    <label style="display: block; margin: 10px 0 5px; font-weight: 600;">Description:</label>
+                    <textarea id="editDescription">${data.description || ''}</textarea>
+            `;
+
+            if (data.children) {
+                content += `
+                    <div style="margin-top: 15px;">
+                        <div style="font-weight: 600; margin-bottom: 10px;">Subpages:</div>
+                        <div id="subpagesList">
+                            ${data.children.map((child, index) => `
+                                <div class="subpage-item">
+                                    <div class="subpage-item-text">
+                                        <strong>${child.title}</strong><br>
+                                        <small style="color: #666;">${child.content}</small>
+                                    </div>
+                                    <div class="subpage-actions">
+                                        <button class="btn-secondary subpage-edit-btn" data-page-key="${key}" data-index="${index}">Edit</button>
+                                        <button class="btn-danger subpage-delete-btn" data-page-key="${key}" data-index="${index}">Del</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="add-subpage-form">
+                            <input type="text" id="newSubpageTitle" placeholder="New subpage title" />
+                            <input type="text" id="newSubpageUrl" placeholder="URL (e.g., /new-page/)" />
+                            <input type="text" id="newSubpageContent" placeholder="Description" />
+                            <button class="btn-success" id="addSubpageBtn" data-page-key="${key}">+ Add Subpage</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                content += `
+                    <div style="margin-top: 15px;">
+                        <button class="btn-success enable-subpages-btn" data-page-key="${key}">+ Enable Subpages</button>
+                    </div>
+                `;
+            }
+
+            content += `
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <button class="btn-primary" id="savePageEditBtn" data-page-key="${key}">Save Changes</button>
+                        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    </div>
+                </div>
+            `;
+
+            modalContent.innerHTML = content;
+            modal.classList.add('show');
+
+            // Add event listeners
+            setupModalEventListeners(key);
+        }
+
+        function setupModalEventListeners(pageKey) {
+            // Edit subpage buttons
+            document.querySelectorAll('.subpage-edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const key = this.dataset.pageKey;
+                    const index = parseInt(this.dataset.index);
+                    editSubpage(key, index);
+                });
+            });
+
+            // Delete subpage buttons
+            document.querySelectorAll('.subpage-delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const key = this.dataset.pageKey;
+                    const index = parseInt(this.dataset.index);
+                    deleteSubpage(key, index);
+                });
+            });
+
+            // Add subpage button
+            const addBtn = document.getElementById('addSubpageBtn');
+            if (addBtn) {
+                addBtn.addEventListener('click', function() {
+                    const key = this.dataset.pageKey;
+                    addSubpage(key);
+                });
+            }
+
+            // Enable subpages button
+            const enableBtn = document.querySelector('.enable-subpages-btn');
+            if (enableBtn) {
+                enableBtn.addEventListener('click', function() {
+                    const key = this.dataset.pageKey;
+                    enableSubpages(key);
+                });
+            }
+
+            // Save page edit button
+            const saveBtn = document.getElementById('savePageEditBtn');
+            if (saveBtn) {
+                saveBtn.addEventListener('click', function() {
+                    const key = this.dataset.pageKey;
+                    savePageEdit(key);
+                });
+            }
+        }
+
+        function savePageEdit(key) {
+            const title = document.getElementById('editTitle').value;
+            const description = document.getElementById('editDescription').value;
+
+            siteStructure[key].title = title;
+            siteStructure[key].description = description;
+
+            closeModal();
+            saveAllChanges();
+            initCanvas();
+        }
+
+        function editSubpage(pageKey, subpageIndex) {
+            const subpage = siteStructure[pageKey].children[subpageIndex];
+            const newTitle = prompt('Subpage title:', subpage.title);
+            if (newTitle === null) return; // User clicked cancel
+
+            const newUrl = prompt('URL:', subpage.url);
+            if (newUrl === null) return;
+
+            const newContent = prompt('Description:', subpage.content);
+            if (newContent === null) return;
+
+            siteStructure[pageKey].children[subpageIndex] = {
+                title: newTitle,
+                url: newUrl,
+                content: newContent,
+                completed: subpage.completed // Preserve completion status
+            };
+
+            saveAllChanges();
+            initCanvas();
+            // Refresh the edit modal
+            setTimeout(() => editPage(pageKey), 100);
+        }
+
+        function deleteSubpage(pageKey, subpageIndex) {
+            if (confirm('Delete this subpage?')) {
+                siteStructure[pageKey].children.splice(subpageIndex, 1);
+                saveAllChanges();
+                initCanvas();
+                // Refresh the edit modal
+                setTimeout(() => editPage(pageKey), 100);
+            }
+        }
+
+        function addSubpage(pageKey) {
+            const title = document.getElementById('newSubpageTitle').value;
+            const url = document.getElementById('newSubpageUrl').value;
+            const content = document.getElementById('newSubpageContent').value;
+
+            if (!title || !url || !content) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            siteStructure[pageKey].children.push({ title, url, content, completed: false });
+
+            saveAllChanges();
+            initCanvas();
+            // Refresh the edit modal with cleared form
+            setTimeout(() => editPage(pageKey), 100);
+        }
+
+        function enableSubpages(key) {
+            siteStructure[key].children = [];
+            siteStructure[key].type = 'parent';
+            saveAllChanges();
+            editPage(key);
+        }
+
+        function deletePage(key) {
+            if (confirm(`Delete "${siteStructure[key].title}" and all its subpages?`)) {
+                delete siteStructure[key];
+                delete initialPositions[key];
+                closeModal();
+                saveAllChanges();
+                initCanvas();
+            }
+        }
+
+        function addNewSection() {
+            const title = prompt('New section title:');
+            if (!title) return;
+
+            const key = title.toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9]/g, '');
+
+            if (siteStructure[key]) {
+                alert('A section with this name already exists');
+                return;
+            }
+
+            siteStructure[key] = {
+                title: title,
+                type: 'parent',
+                children: [],
+                description: 'New section'
+            };
+
+            // Position new section in next available spot
+            const positions = Object.values(initialPositions);
+            const maxY = Math.max(...positions.map(p => p.y), 0);
+            initialPositions[key] = { x: 50, y: maxY + 250 };
+
+            saveAllChanges();
+            initCanvas();
+        }
+
+        function exportStructure() {
+            const exported = {
+                structure: siteStructure,
+                positions: initialPositions
+            };
+
+            const dataStr = JSON.stringify(exported, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'atis-site-structure.json';
+            link.click();
+
+            URL.revokeObjectURL(url);
+        }
+
+        function clearAllData() {
+            if (confirm('Clear ALL saved data including structure, positions, and checkmarks? This will reset everything to the original state.')) {
+                localStorage.removeItem('atis-wireframe-progress');
+                localStorage.removeItem('atis-wireframe-structure');
+                location.reload();
+            }
+        }
+
+        function resetLayout() {
+            if (confirm('Reset to the original structure and positions? Your custom changes will be lost.')) {
+                localStorage.removeItem('atis-wireframe-progress');
+                localStorage.removeItem('atis-wireframe-structure');
+                location.reload();
+            }
+        }
+
+        function toggleSubpageComplete(pageKey, subpageIndex) {
+            const subpage = siteStructure[pageKey].children[subpageIndex];
+            subpage.completed = !subpage.completed;
+
+            // Save to localStorage
+            saveProgress();
+
+            // Refresh the canvas
+            initCanvas();
+        }
+
+        function saveProgress() {
+            const progress = {};
+            Object.keys(siteStructure).forEach(key => {
+                if (siteStructure[key].children) {
+                    progress[key] = siteStructure[key].children.map(c => c.completed || false);
+                }
+            });
+            localStorage.setItem('atis-wireframe-progress', JSON.stringify(progress));
+
+            // Also save the entire structure and positions
+            saveAllChanges();
+        }
+
+        function saveAllChanges() {
+            const currentPositions = {};
+            document.querySelectorAll('.page-card').forEach(card => {
+                const key = card.dataset.key;
+                currentPositions[key] = {
+                    x: parseInt(card.style.left),
+                    y: parseInt(card.style.top)
+                };
+            });
+
+            const saveData = {
+                structure: siteStructure,
+                positions: currentPositions,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('atis-wireframe-structure', JSON.stringify(saveData));
+
+            // Show save indicator
+            showSaveIndicator();
+        }
+
+        function showSaveIndicator() {
+            const indicator = document.getElementById('saveIndicator');
+            indicator.textContent = '✓ Saved';
+            indicator.style.color = '#00aa66';
+            indicator.style.opacity = '1';
+
+            setTimeout(() => {
+                indicator.style.opacity = '0';
+            }, 2000);
+        }
+
+        function loadAllChanges() {
+            const saved = localStorage.getItem('atis-wireframe-structure');
+            if (!saved) return false;
+
+            try {
+                const saveData = JSON.parse(saved);
+
+                // Restore structure
+                Object.keys(saveData.structure).forEach(key => {
+                    siteStructure[key] = saveData.structure[key];
+                });
+
+                // Restore positions
+                Object.keys(saveData.positions).forEach(key => {
+                    initialPositions[key] = saveData.positions[key];
+                });
+
+                return true;
+            } catch (e) {
+                console.error('Error loading saved data:', e);
+                return false;
+            }
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('atis-wireframe-progress');
+            if (!saved) return;
+
+            const progress = JSON.parse(saved);
+            Object.keys(progress).forEach(key => {
+                if (siteStructure[key] && siteStructure[key].children) {
+                    progress[key].forEach((completed, index) => {
+                        if (siteStructure[key].children[index]) {
+                            siteStructure[key].children[index].completed = completed;
+                        }
+                    });
+                }
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        function resetLayout() {
+            initCanvas();
+        }
+
+        function toggleConnections() {
+            showConnections = !showConnections;
+            // Placeholder for connection lines feature
+            alert(showConnections ? 'Connections enabled (visual lines not yet implemented)' : 'Connections disabled');
+        }
+
+        async function saveToCloud() {
+            try {
+                const currentPositions = {};
+                document.querySelectorAll('.page-card').forEach(card => {
+                    const key = card.dataset.key;
+                    currentPositions[key] = {
+                        x: parseInt(card.style.left),
+                        y: parseInt(card.style.top)
+                    };
+                });
+
+                const saveData = {
+                    structure: siteStructure,
+                    positions: currentPositions,
+                    timestamp: new Date().toISOString(),
+                    version: '1.0'
+                };
+
+                const result = await window.storage.set('atis-wireframe-data', JSON.stringify(saveData), true);
+
+                if (result) {
+                    document.getElementById('cloudStatus').innerHTML =
+                        '✓ Saved to cloud at ' + new Date().toLocaleTimeString() +
+                        ' - Anyone with this file can now load your changes';
+                    document.getElementById('cloudStatus').style.color = '#00aa66';
+                } else {
+                    throw new Error('Save failed');
+                }
+            } catch (error) {
+                console.error('Cloud save error:', error);
+                document.getElementById('cloudStatus').innerHTML =
+                    '✗ Cloud save failed: ' + error.message;
+                document.getElementById('cloudStatus').style.color = '#cc3333';
+            }
+        }
+
+        async function loadFromCloud() {
+            try {
+                const result = await window.storage.get('atis-wireframe-data', true);
+
+                if (!result || !result.value) {
+                    document.getElementById('cloudStatus').innerHTML =
+                        'No cloud data found. Save to cloud first to share with others.';
+                    document.getElementById('cloudStatus').style.color = '#ff9900';
+                    return;
+                }
+
+                const saveData = JSON.parse(result.value);
+
+                // Show confirmation with timestamp
+                const timestamp = new Date(saveData.timestamp).toLocaleString();
+                if (!confirm(`Load cloud data from ${timestamp}? This will replace your current work.`)) {
+                    return;
+                }
+
+                // Restore structure
+                Object.keys(saveData.structure).forEach(key => {
+                    siteStructure[key] = saveData.structure[key];
+                });
+
+                // Restore positions
+                Object.keys(saveData.positions).forEach(key => {
+                    initialPositions[key] = saveData.positions[key];
+                });
+
+                // Also save to localStorage for auto-restore
+                localStorage.setItem('atis-wireframe-structure', JSON.stringify(saveData));
+
+                document.getElementById('cloudStatus').innerHTML =
+                    '✓ Loaded from cloud (saved at ' + timestamp + ')';
+                document.getElementById('cloudStatus').style.color = '#0066cc';
+
+                initCanvas();
+            } catch (error) {
+                console.error('Cloud load error:', error);
+                document.getElementById('cloudStatus').innerHTML =
+                    '✗ Cloud load failed: ' + error.message;
+                document.getElementById('cloudStatus').style.color = '#cc3333';
+            }
+        }
+
+        function toggleAdminMode() {
+            const isAdmin = document.getElementById('adminModeToggle').checked;
+            const clearBtn = document.getElementById('clearDataBtn');
+
+            if (isAdmin) {
+                clearBtn.style.display = 'inline-block';
+            } else {
+                clearBtn.style.display = 'none';
+            }
+
+            // Save admin preference
+            localStorage.setItem('atis-admin-mode', isAdmin);
+        }
+
+        // Check admin mode on load
+        function checkAdminMode() {
+            const isAdmin = localStorage.getItem('atis-admin-mode') === 'true';
+            if (isAdmin) {
+                document.getElementById('adminModeToggle').checked = true;
+                document.getElementById('clearDataBtn').style.display = 'inline-block';
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+
+        // Initialize on load
+        checkAdminMode();
+        initCanvas();
+    </script>
 </body>
 </html>
