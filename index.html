@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATIS - Air Traffic Information System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>ATIS</h1>
+                    <span class="tagline">Air Traffic Information System</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#flights">Flights</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h2>Welcome to ATIS</h2>
+                <p>Real-time air traffic information at your fingertips</p>
+                <button class="btn btn-primary">Get Started</button>
+            </div>
+        </section>
+
+        <section id="flights" class="section">
+            <div class="container">
+                <h2>Flight Information</h2>
+                <div class="search-box">
+                    <input type="text" id="flightSearch" placeholder="Search by flight number or destination...">
+                    <button class="btn btn-secondary" id="searchBtn">Search</button>
+                </div>
+                <div class="flight-grid">
+                    <div class="flight-card">
+                        <div class="flight-header">
+                            <span class="flight-number">AA1234</span>
+                            <span class="status status-on-time">On Time</span>
+                        </div>
+                        <div class="flight-details">
+                            <div class="route">
+                                <span class="origin">JFK</span>
+                                <span class="arrow">→</span>
+                                <span class="destination">LAX</span>
+                            </div>
+                            <div class="times">
+                                <span>Departure: 10:30 AM</span>
+                                <span>Arrival: 2:45 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flight-card">
+                        <div class="flight-header">
+                            <span class="flight-number">UA5678</span>
+                            <span class="status status-delayed">Delayed</span>
+                        </div>
+                        <div class="flight-details">
+                            <div class="route">
+                                <span class="origin">ORD</span>
+                                <span class="arrow">→</span>
+                                <span class="destination">MIA</span>
+                            </div>
+                            <div class="times">
+                                <span>Departure: 1:15 PM</span>
+                                <span>Arrival: 5:30 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flight-card">
+                        <div class="flight-header">
+                            <span class="flight-number">DL9012</span>
+                            <span class="status status-on-time">On Time</span>
+                        </div>
+                        <div class="flight-details">
+                            <div class="route">
+                                <span class="origin">ATL</span>
+                                <span class="arrow">→</span>
+                                <span class="destination">SEA</span>
+                            </div>
+                            <div class="times">
+                                <span>Departure: 3:00 PM</span>
+                                <span>Arrival: 5:45 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="schedule" class="section section-alt">
+            <div class="container">
+                <h2>Schedule Overview</h2>
+                <div class="schedule-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Flight</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Departure</th>
+                                <th>Arrival</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody">
+                            <tr>
+                                <td>AA1234</td>
+                                <td>JFK</td>
+                                <td>LAX</td>
+                                <td>10:30 AM</td>
+                                <td>2:45 PM</td>
+                                <td><span class="badge badge-success">On Time</span></td>
+                            </tr>
+                            <tr>
+                                <td>UA5678</td>
+                                <td>ORD</td>
+                                <td>MIA</td>
+                                <td>1:15 PM</td>
+                                <td>5:30 PM</td>
+                                <td><span class="badge badge-warning">Delayed</span></td>
+                            </tr>
+                            <tr>
+                                <td>DL9012</td>
+                                <td>ATL</td>
+                                <td>SEA</td>
+                                <td>3:00 PM</td>
+                                <td>5:45 PM</td>
+                                <td><span class="badge badge-success">On Time</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About ATIS</h2>
+                <p>The Air Traffic Information System (ATIS) provides real-time flight tracking and information services. Our platform offers comprehensive data on flight schedules, delays, and status updates to help travelers and aviation professionals stay informed.</p>
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>Real-time Updates</h3>
+                        <p>Get instant notifications about flight status changes</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Comprehensive Data</h3>
+                        <p>Access detailed information on flights worldwide</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>User-Friendly</h3>
+                        <p>Intuitive interface designed for ease of use</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ATIS - Air Traffic Information System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
